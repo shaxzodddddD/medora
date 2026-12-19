@@ -14,6 +14,16 @@ app.add_middleware(
     allow_headers=["*"],
 )
 
+from fastapi.responses import FileResponse
+BASE_DIR = os.path.dirname(os.path.abspath(__file__))
+
+@app.get("/")
+def root():
+    index_path = os.path.join(BASE_DIR, "index.html")
+    if os.path.exists(index_path):
+        return FileResponse(index_path)
+    return {"error": "index.html topilmadi", "app": "Medora"}
+
 # ===== Ma'lumotlar (demo baza) =====
 CLINICS = [
     {"id": 1, "name": "Medora Tashkent Clinic", "country": "Uzbekistan", "city": "Tashkent", "rating": 4.9, "reviews": 1240, "price": 35, "open": True, "specialties": ["Kardiolog", "Pediatr", "Stomatolog"]},
